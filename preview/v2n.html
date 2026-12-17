@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>معاينة ٢ (كحلي وذهبي) — غامق مودرن | نيرة سعيد أحمد</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;500;700;900;1000&family=Inter:wght@300;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0A1A2F;--ink:#F4EFE6;--soft:#C9D4E1;--muted:#93A6BC;--gold:#C2A15A;--gold-2:#D6BC82;
+        --ff-ar:'Cairo',system-ui,sans-serif;--ff-en:'Inter',sans-serif}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--ff-ar);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  .wrap{position:relative;max-width:1320px;margin:0 auto;padding:clamp(22px,3vw,44px) clamp(20px,5vw,64px);
+        min-height:100svh;display:flex;flex-direction:column;justify-content:space-between}
+  .shape{position:absolute;pointer-events:none}
+  .s1{width:min(46vw,560px);aspect-ratio:1;border:1px solid var(--gold);border-radius:50%;top:-9%;left:-11%;opacity:.38}
+  .s2{width:min(30vw,360px);aspect-ratio:1;background:var(--gold);border-radius:50%;bottom:-13%;right:6%;opacity:.07}
+  .s3{width:min(24vw,280px);height:1px;background:var(--gold);top:20%;right:0;opacity:.45}
+  .top{position:relative;display:flex;justify-content:space-between;align-items:center;font-size:11.5px;
+       letter-spacing:.2em;color:var(--muted);text-transform:uppercase}
+  .top b{color:var(--gold);font-weight:700;letter-spacing:.1em}
+  .cover{position:relative;display:grid;grid-template-columns:1.18fr .82fr;gap:clamp(22px,3vw,44px);align-items:end;
+         margin-top:clamp(24px,4vw,52px)}
+  h1{margin:0;font-weight:900;font-size:clamp(34px,5.2vw,76px);line-height:1;letter-spacing:-.01em}
+  h1 .l1{display:block;font-size:.7em;color:var(--ink);line-height:1}
+  h1 .l2{display:block;color:var(--gold);margin-top:.04em}
+  .meta{margin-top:24px;display:flex;flex-wrap:wrap;gap:11px}
+  .chip{border:1px solid rgba(194,161,90,.42);color:var(--soft);border-radius:999px;padding:8px 17px;
+        font-size:clamp(12.5px,1.25vw,14.5px);font-weight:500;white-space:nowrap}
+  .chip.hot{background:var(--gold);color:#0A1A2F;border-color:var(--gold);font-weight:700}
+  .bio{margin:24px 0 0;max-width:50ch;color:var(--soft);font-size:clamp(13.5px,1.2vw,15.5px);line-height:1.95;font-weight:300}
+  .shot{position:relative;align-self:end;display:flex;justify-content:center}
+  .shot::before{content:"";position:absolute;inset:2% -8% 0;z-index:0;
+    background:radial-gradient(58% 46% at 50% 48%,rgba(194,161,90,.20),rgba(194,161,90,0) 70%)}
+  .shot img{position:relative;z-index:1;display:block;width:100%;max-height:min(82svh,780px);height:auto;object-fit:contain;object-position:bottom}
+  .foot{position:relative;margin-top:clamp(22px,3vw,36px);display:flex;justify-content:space-between;
+        font-size:10.5px;letter-spacing:.28em;color:#6B7F96;text-transform:uppercase;font-family:var(--ff-en)}
+  @media (max-width:820px){
+    .cover{grid-template-columns:1fr;gap:18px}
+    .shot{order:-1;max-width:min(74vw,320px);margin-inline:auto}
+    .shot img{max-height:46svh}
+    h1{font-size:clamp(30px,9.2vw,46px)}
+    .s1{width:70vw;top:-5%;left:-24%}
+    .foot{letter-spacing:.16em;font-size:9.5px}
+    .bio{font-size:13.5px;line-height:1.9}
+  }
+  
+  /* ---- dove intro: thin gold line doves (SVG + CSS only) ---- */
+  .dove-intro{position:fixed;inset:0;z-index:9999;pointer-events:none;overflow:hidden;
+    animation:introOut .55s ease 2.45s forwards}
+  @keyframes introOut{to{opacity:0;visibility:hidden}}
+  .dove-intro .dv{position:absolute;left:50%;top:58%;width:var(--w,52px);color:var(--dove,#C2A15A);
+    transform:translate(-50%,-50%) scale(.45);opacity:0;
+    animation:doveFly var(--dur,2s) cubic-bezier(.24,.6,.34,1) var(--delay,0s) both}
+  .dove-intro .dv svg{display:block;width:100%;height:auto;animation:flap .36s ease-in-out infinite alternate}
+  @keyframes doveFly{
+    0%{opacity:0;transform:translate(-50%,-50%) scale(.45) rotate(0deg)}
+    14%{opacity:var(--op,.95)}
+    72%{opacity:var(--op,.95)}
+    100%{opacity:0;transform:translate(calc(-50% + var(--dx,0px)),calc(-50% + var(--dy,-44vh))) scale(var(--s,1.05)) rotate(var(--rot,0deg))}
+  }
+  @keyframes flap{from{transform:scaleY(1)}to{transform:scaleY(.74)}}
+  @media (prefers-reduced-motion: reduce){ .dove-intro{display:none} }
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="shape s1"></span><span class="shape s2"></span><span class="shape s3"></span>
+  <header class="top"><span>Portfolio / 2026</span><b>القاهرة · مصر</b></header>
+  <section class="cover">
+    <div>
+      <h1><span class="l1">نيرة</span><span class="l2">سعيد أحمد</span></h1>
+      <div class="meta">
+        <span class="chip hot">مُذيعة ومُقدِّمة برامج</span>
+        <span class="chip">مُعلِّقة صوتية</span>
+        <span class="chip">مُنشئة محتوى</span>
+      </div>
+      <p class="bio">إعلامية متخصّصة في البثّ والإنتاج الإعلامي، بخبرة في تقديم البرامج التلفزيونية والتحقيقات الصحفية والتعليق الصوتي وتقديم الفعاليات الثقافية. حاصلة على المركز الأول على مستوى الجمهورية في مسابقة أفضل مراسل تلفزيوني — مهرجان إبداع.</p>
+    </div>
+    <div class="shot"><img src="../assets/portrait-cut.png" alt="نيرة سعيد أحمد"></div>
+  </section>
+  <div class="foot"><span>Nayera Saeed Ahmed</span><span>TV · Voice · Content</span></div>
+</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <symbol id="doveShape" viewBox="0 0 64 44">
+    <g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M31 25C25 13 14 5 2 3c6 10 10 18 12 26 5-4 11-5 17-4"/>
+      <path d="M33 25C39 13 50 5 62 3c-6 10-10 18-12 26-5-4-11-5-17-4"/>
+      <ellipse cx="32" cy="27" rx="4.6" ry="9"/>
+      <path d="M27.5 34h9L32 44"/>
+    </g>
+  </symbol>
+</defs></svg>
+<div class="dove-intro" aria-hidden="true" style="--dove:#C2A15A">
+<span class="dv" style="--dx:-34vmin;--dy:-46vmin;--w:58px;--delay:.05s;--dur:2.15s;--s:1.12;--rot:-14deg"><svg viewBox="0 0 64 44"><use href="#doveShape"/></svg></span>
+<span class="dv" style="--dx:-19vmin;--dy:-54vmin;--w:42px;--delay:.18s;--dur:1.95s;--s:.98;--rot:9deg"><svg viewBox="0 0 64 44"><use href="#doveShape"/></svg></span>
+<span class="dv" style="--dx:-6vmin;--dy:-40vmin;--w:32px;--delay:.32s;--dur:1.75s;--s:.9;--rot:-6deg"><svg viewBox="0 0 64 44"><use href="#doveShape"/></svg></span>
+<span class="dv" style="--dx:8vmin;--dy:-58vmin;--w:66px;--delay:.10s;--dur:2.10s;--s:1.18;--rot:12deg"><svg viewBox="0 0 64 44"><use href="#doveShape"/></svg></span>
+<span class="dv" style="--dx:22vmin;--dy:-44vmin;--w:46px;--delay:.26s;--dur:1.90s;--s:1.02;--rot:-10deg"><svg viewBox="0 0 64 44"><use href="#doveShape"/></svg></span>
+<span class="dv" style="--dx:36vmin;--dy:-52vmin;--w:36px;--delay:.02s;--dur:2.05s;--s:.94;--rot:16deg"><svg viewBox="0 0 64 44"><use href="#doveShape"/></svg></span>
+<span class="dv" style="--dx:-28vmin;--dy:-30vmin;--w:28px;--delay:.40s;--dur:1.65s;--s:.86;--rot:7deg"><svg viewBox="0 0 64 44"><use href="#doveShape"/></svg></span>
+<span class="dv" style="--dx:30vmin;--dy:-28vmin;--w:30px;--delay:.48s;--dur:1.60s;--s:.88;--rot:-12deg"><svg viewBox="0 0 64 44"><use href="#doveShape"/></svg></span>
+<span class="dv" style="--dx:0vmin;--dy:-64vmin;--w:74px;--delay:.00s;--dur:2.20s;--s:1.24;--rot:4deg"><svg viewBox="0 0 64 44"><use href="#doveShape"/></svg></span>
+<span class="dv" style="--dx:-42vmin;--dy:-34vmin;--w:50px;--delay:.22s;--dur:2.00s;--s:1.05;--rot:-18deg"><svg viewBox="0 0 64 44"><use href="#doveShape"/></svg></span>
+</div>
+</body>
+</html>
