@@ -255,7 +255,7 @@ ul{margin:0;padding:0;list-style:none}
   align-items:flex-start;pointer-events:none;font-size:10.5px;letter-spacing:.24em;color:rgba(233,236,244,.55);text-transform:uppercase}
 .hall-head .mid{font-family:var(--ff-display);font-size:clamp(20px,2.4vw,34px);letter-spacing:.02em;color:#F3EBDD;text-transform:none;line-height:1}
 .hall-head .mid small{display:block;font-family:var(--ff-body);font-size:9.5px;letter-spacing:.3em;margin-block-start:6px;color:rgba(233,236,244,.5)}
-.side-tab{position:absolute;inset-inline-end:0;inset-block-start:38%;width:34px;padding:16px 8px;background:#F3EBDD;color:#0B1220;
+.side-tab{position:absolute;inset-inline-start:0;inset-block-start:38%;width:34px;padding:16px 8px;background:#F3EBDD;color:#0B1220;
   writing-mode:vertical-rl;font-size:9.5px;letter-spacing:.26em;text-transform:uppercase;display:flex;align-items:center;gap:10px;pointer-events:none}
 @media (max-width:899px){
   .work{width:520px;height:430px;margin:-215px 0 0 -260px;padding:16px;border-width:10px}
@@ -457,9 +457,12 @@ ul{margin:0;padding:0;list-style:none}
 .work.bare .work-t{font-size:58px;margin-block-start:12px}
 .work.bare .work-p{font-size:24px;color:#B9C2D2;margin-block-start:16px}
 
-.work.video{padding:0;position:relative;display:block}
-.work.video video{position:absolute;inset-block-start:0;inset-inline:0;width:100%;height:72%;object-fit:cover;background:#080D16;display:block}
-.work.video .work-cap{position:absolute;inset-block-end:0;inset-inline:0;height:28%;margin:0;padding:18px 26px 20px;border-block-start:1px solid rgba(124,92,49,.45)}
+.work.video{padding:0;position:relative;display:block;background:#080D16;overflow:hidden}
+.work.video video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#080D16}
+.work.video .work-cap{position:absolute;inset-inline:0;inset-block-end:0;margin:0;padding:26px 30px 28px;border:0;background:linear-gradient(0deg,rgba(5,9,16,.96) 0%,rgba(5,9,16,.88) 48%,rgba(5,9,16,0) 100%)}
+.work.video .work-k{color:#D9A44A}
+.work.video .work-t{color:#F3EBDD;font-size:44px}
+.work.video .work-p{color:#C9D1DE}
 
 .work.contact{background:linear-gradient(180deg,#101A2C,#080E19);border-color:#7C5C31;justify-content:center;padding:54px 60px}
 .work.contact .work-t{color:#F3EBDD;font-size:58px}
