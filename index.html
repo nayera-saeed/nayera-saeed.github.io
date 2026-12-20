@@ -184,6 +184,7 @@ ul{margin:0;padding:0;list-style:none}
   font-size:9.5px;letter-spacing:.24em;color:var(--paper);
 }
 .sign i{width:5px;height:5px;border-radius:50%;background:var(--accent)}
+.leaf-name{font-family:var(--ff-display);font-size:clamp(16px,1.6vw,23px);line-height:1.04;letter-spacing:-.01em;color:rgba(241,232,219,.74);max-width:80%}
 .door-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
 .door-num{font-family:var(--ff-display);font-size:clamp(28px,3vw,44px);line-height:.8;color:rgba(241,232,219,.22)}
 .door-plate{font-size:11px;letter-spacing:.2em;color:var(--paper-dim);text-align:end}
@@ -320,7 +321,8 @@ ul{margin:0;padding:0;list-style:none}
   }
   .door-foot{margin-inline-start:auto;order:4;flex:none}
   .door-num{display:none}
-  .door-plate{font-size:10px}
+  .door-plate{display:none}
+  .leaf-name{order:2;font-size:11px;letter-spacing:.02em;color:var(--paper-dim);max-width:none}
   .door-room{
     order:2;position:relative;inset:auto;max-height:0;overflow:hidden;padding:0 16px;gap:7px;
     transition:max-height .5s var(--ease),padding .5s var(--ease);background:none;
@@ -397,6 +399,7 @@ ul{margin:0;padding:0;list-style:none}
         </span>
         <span class="door-leaf">
           <span class="sign"><i></i>ON AIR</span>
+          <span class="leaf-name">Broadcast &amp; On-Air</span>
           <span class="knob" aria-hidden="true"></span>
           <span class="door-foot"><span class="door-num">01</span><span class="door-plate">THE<br>STUDIO</span></span>
         </span>
@@ -412,6 +415,7 @@ ul{margin:0;padding:0;list-style:none}
         </span>
         <span class="door-leaf">
           <span class="sign"><i></i>REC</span>
+          <span class="leaf-name">Voice &amp; Audio</span>
           <span class="knob" aria-hidden="true"></span>
           <span class="door-foot"><span class="door-num">02</span><span class="door-plate">THE<br>BOOTH</span></span>
         </span>
@@ -427,6 +431,7 @@ ul{margin:0;padding:0;list-style:none}
         </span>
         <span class="door-leaf">
           <span class="sign"><i></i>DESK</span>
+          <span class="leaf-name">Content &amp; Writing</span>
           <span class="knob" aria-hidden="true"></span>
           <span class="door-foot"><span class="door-num">03</span><span class="door-plate">THE<br>DESK</span></span>
         </span>
