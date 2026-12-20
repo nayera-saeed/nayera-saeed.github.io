@@ -201,7 +201,7 @@ ul{margin:0;padding:0;list-style:none}
 .hall{position:relative;background:#05080F;height:1300vh}
 .hall-stage{position:sticky;inset-block-start:0;height:100svh;overflow:hidden;perspective:1000px;perspective-origin:50% 42%;
   background:radial-gradient(80% 60% at 50% 46%,#0C1524 0%,#070C16 55%,#03060B 100%)}
-.hall-world{position:absolute;inset:0;transform-style:preserve-3d;transform:translate3d(var(--camx,0px),0,var(--cam,0px)) rotateY(var(--yaw,0deg));will-change:transform}
+.hall-world{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(var(--yaw,0deg)) translate3d(0,0,var(--cam,0px));will-change:transform}
 .wall{position:absolute;inset-block-start:50%;inset-inline-start:50%;width:44000px;height:1500px;margin-block-start:-750px;margin-inline-start:-22000px;
   background:repeating-linear-gradient(90deg,rgba(150,175,215,.045) 0 1px,transparent 1px 460px),
              linear-gradient(180deg,#0D1526 0%,#0A1220 55%,#060B14 100%)}
@@ -1240,17 +1240,15 @@ ul{margin:0;padding:0;list-style:none}
       var i = Math.floor(u / cyc); if(i > n - 1){ i = n - 1; }
       var ph = u - i * cyc;
       var prevCam = i === 0 ? 0 : works[i - 1]._cam;
-      var cam, yaw = 0, camx = 0, kk = 0;
+      var cam, yaw = 0;
       if(ph < 1){
         cam = prevCam + (works[i]._cam - prevCam) * ease(ph);
       } else {
         cam = works[i]._cam;
         var h = (ph - 1) / (cyc - 1);
-        kk = h < .3 ? ease(h / .3) : (h > .7 ? ease((1 - h) / .3) : 1);
+        var kk = h < .3 ? ease(h / .3) : (h > .7 ? ease((1 - h) / .3) : 1);
         yaw = works[i]._yaw * kk;
       }
-      var sideI = works[i].getAttribute('data-side') === 'l' ? -1 : 1;
-      camx = sideI * (window.innerWidth <= 899 ? 300 : 500) * kk;
       if(hbar){ hbar.style.width = (p * 100).toFixed(1) + '%'; }
       var best = null, bd = 1e9;
       for(var q = 0; q < n; q++){
@@ -1262,7 +1260,6 @@ ul{margin:0;padding:0;list-style:none}
         refl.style.setProperty('--wz', best.getAttribute('data-z') + 'px');
       }
       world.style.setProperty('--cam', cam.toFixed(1) + 'px');
-      world.style.setProperty('--camx', camx.toFixed(1) + 'px');
       world.style.setProperty('--yaw', yaw.toFixed(2) + 'deg');
       for(var j = 0; j < n; j++){
         var wj = works[j], d2 = wj._z - cam;
