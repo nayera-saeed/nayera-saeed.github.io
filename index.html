@@ -431,6 +431,99 @@ ul{margin:0;padding:0;list-style:none}
   .wall-r{transform:translate3d(270px,0,-5500px) rotateY(-90deg)}
 }
 </style>
+<style id="hall-v2">
+.hall{height:2330vh}
+.hall-stage{perspective:1100px;perspective-origin:50% 44%}
+.work{width:1240px;height:860px;margin:-430px 0 0 -620px;border-width:18px;padding:26px}
+.work[data-side="l"]{--wx:-500px}
+.work[data-side="r"]{--wx:500px}
+.work img{object-position:50% 22%}
+.work-cap{margin-block-start:16px;padding:14px 4px 0;border-block-start:1px solid rgba(124,92,49,.45)}
+.work-k{font-size:14px;letter-spacing:.3em;margin-block-end:10px}
+.work-t{font-size:36px}
+.work-p{font-size:24px;line-height:1.5;max-width:52ch;margin-block-start:12px}
+
+.work.plate{background:linear-gradient(180deg,#101A2C,#0A1220 70%,#070D18);border-color:#7C5C31;
+  justify-content:center;padding:54px 60px;box-shadow:0 0 0 1px rgba(255,236,200,.18),0 60px 120px rgba(0,0,0,.65),0 0 190px 50px rgba(255,214,160,.10)}
+.work.plate .work-k{color:#D9A44A}
+.work.plate .work-t{color:#F3EBDD;font-size:40px;line-height:1.05}
+.work.plate .work-p{color:#BFC7D6}
+.work-list{list-style:none;margin-block-start:18px;padding:0}
+.work-list li{position:relative;padding-inline-start:22px;margin-block-start:11px;font-size:22px;line-height:1.42;color:#C9D1DF}
+.work-list li::before{content:"";position:absolute;inset-inline-start:0;inset-block-start:11px;width:9px;height:1px;background:#D9A44A}
+
+.work.bare{background:#0B1220;justify-content:center;padding:60px 64px}
+.work-num{display:block;font-family:var(--ff-display);font-size:150px;line-height:.86;letter-spacing:-.03em;color:#F3EBDD}
+.work.bare .work-t{font-size:46px;margin-block-start:8px}
+.work.bare .work-p{font-size:24px;color:#B9C2D2;margin-block-start:16px}
+
+.work.video video{width:100%;flex:1 1 auto;min-height:0;object-fit:cover;background:#080D16;display:block}
+
+.work.contact{background:linear-gradient(180deg,#101A2C,#080E19);border-color:#7C5C31;justify-content:center;padding:54px 60px}
+.work.contact .work-t{color:#F3EBDD;font-size:44px}
+.work.contact .work-p{color:#BFC7D6}
+.work-mail{display:inline-block;margin-block-start:22px;font-family:var(--ff-display);font-size:34px;color:#F0D9A8;
+  text-decoration:none;border-block-end:1px solid rgba(217,164,74,.55);padding-block-end:6px}
+.work-mail:hover{color:#FFF3DC}
+.work-meta{display:block;margin-block-start:20px;font-size:15px;letter-spacing:.22em;color:#8E97A8}
+
+.work::before{inset-block-start:-72px;width:420px;height:12px;margin-inline-start:-210px;
+  background:linear-gradient(90deg,transparent,rgba(255,248,236,1),transparent);box-shadow:0 0 60px 22px rgba(255,236,200,.62)}
+.work::after{inset-block-start:-64px;width:560px;height:300px;margin-inline-start:-280px;
+  background:linear-gradient(180deg,rgba(255,232,190,.26),rgba(255,232,190,.06) 62%,transparent 88%);
+  clip-path:polygon(34% 0,66% 0,100% 100%,0 100%)}
+
+.refl{position:absolute;inset-block-start:50%;inset-inline-start:50%;width:1240px;height:1500px;margin-inline-start:-620px;
+  transform:translate3d(var(--wx),518px,calc(-1 * var(--wz))) rotateX(-90deg) translateY(-750px);
+  background:linear-gradient(to bottom,rgba(255,238,206,.34),rgba(255,232,196,.12) 24%,rgba(200,225,235,.05) 52%,transparent 78%);
+  filter:blur(14px);opacity:.5;pointer-events:none}
+
+.lily{position:absolute;inset-block-start:50%;inset-inline-start:50%;width:150px;height:96px;border-radius:50%;
+  transform:translate3d(var(--lx),514px,calc(-1 * var(--lz))) rotateX(-90deg);
+  background:radial-gradient(60% 60% at 40% 40%,#3E7A55,#1E4232 70%,#122A20);
+  box-shadow:inset 0 0 24px rgba(0,0,0,.5),0 0 40px rgba(120,200,160,.14);pointer-events:none}
+.lily::after{content:"";position:absolute;inset-block-start:38%;inset-inline-start:44%;width:26px;height:26px;border-radius:50%;
+  background:radial-gradient(circle,#F6EFE0,#E4D3AE);box-shadow:0 0 18px rgba(255,245,220,.7)}
+
+.arch{width:1400px;height:2000px;margin:-1480px 0 0 -700px;border-radius:700px 700px 0 0;
+  transform:translate3d(0,0,-39240px);
+  background:linear-gradient(180deg,#232C3C,#161E2C 45%,#0C1320);
+  box-shadow:0 0 0 16px rgba(24,31,44,.95),0 0 0 34px rgba(16,22,32,.85),
+             0 0 420px 190px rgba(168,214,182,.16),inset 0 0 120px 30px rgba(0,0,0,.55)}
+.arch-in{position:absolute;inset:96px 96px 0 96px;border-radius:604px 604px 0 0;overflow:hidden;
+  background:
+    radial-gradient(46% 30% at 50% 30%,rgba(252,255,244,.95),rgba(214,238,200,.55) 45%,transparent 72%),
+    radial-gradient(30% 24% at 26% 44%,#6FA97A 0%,rgba(52,104,70,.85) 55%,transparent 78%),
+    radial-gradient(34% 26% at 74% 40%,#5E9A6E 0%,rgba(40,88,60,.85) 55%,transparent 78%),
+    radial-gradient(40% 30% at 16% 70%,#356B4A 0%,rgba(22,52,36,.9) 60%,transparent 82%),
+    radial-gradient(44% 32% at 84% 72%,#2E6144 0%,rgba(18,46,32,.9) 60%,transparent 82%),
+    radial-gradient(30% 22% at 50% 60%,rgba(120,168,116,.55),transparent 72%),
+    linear-gradient(180deg,#8FC79A 0%,#5E9A72 34%,#2C5940 62%,#16321F 88%,#0B1A12 100%);
+  box-shadow:inset 0 0 160px 60px rgba(8,20,14,.75)}
+.arch-in::after{content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(30% 16% at 50% 92%,rgba(232,244,220,.55),transparent 70%),
+    linear-gradient(96deg,transparent 44%,rgba(255,255,255,.10) 50%,transparent 56%)}
+.hall-bar{position:absolute;inset-block-end:0;inset-inline:0;height:3px;background:rgba(255,255,255,.06)}
+.hall-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#D9A44A,#F3EBDD)}
+
+@media (max-width:899px){
+  .hall{height:1680vh}
+  .work{width:760px;height:1000px;margin:-500px 0 0 -380px;border-width:14px;padding:18px}
+  .work[data-side="l"]{--wx:-300px}
+  .work[data-side="r"]{--wx:300px}
+  .work-t{font-size:32px}
+  .work.plate .work-t{font-size:34px}
+  .work-p,.work-list li{font-size:20px}
+  .work.plate,.work.contact{padding:34px 34px}
+  .work-num{font-size:110px}
+  .work-mail{font-size:26px}
+  .arch{width:900px;height:1400px;margin:-1040px 0 0 -450px;border-radius:450px 450px 0 0}
+  .arch-in{inset:60px 60px 0 60px;border-radius:390px 390px 0 0}
+  .refl{width:760px;margin-inline-start:-380px}
+  .lily{width:110px;height:70px}
+}
+</style>
 </head>
 <body>
 <div class="bar-top" id="bar" aria-hidden="true"></div>
@@ -464,72 +557,13 @@ ul{margin:0;padding:0;list-style:none}
         </p>
         <p class="lede">95+ poetry and cultural events hosted, 35+ voice-over clients, and First Place nationally as a TV correspondent.</p>
         <div class="hero-actions">
-          <a class="btn btn-gold" href="#doors">Open the doors ↗</a>
-          <a class="btn" href="#voice">Hear the voice</a>
+          <a class="btn btn-gold" href="#hall">Enter the hall ↗</a>
+          <a class="btn" href="#hall">Hear the voice</a>
         </div>
       </div>
     </div>
   </div>
   <div class="scroll-cue" aria-hidden="true"><span>SCROLL</span><span></span></div>
-</section>
-
-<section class="doors" id="doors">
-  <div class="wrap">
-    <div class="doors-head reveal">
-      <h2 class="h2">Everything happens<br>behind the doors.</h2>
-      <p>Three rooms, one voice: the studio, the booth and the desk. Open a door to see what happens inside.</p>
-    </div>
-    <div class="corridor">
-      <button class="door reveal" type="button" aria-expanded="false">
-        <span class="door-room">
-          <span class="room-kicker">ROOM 01</span>
-          <span class="room-name">Broadcast &amp; On-Air</span>
-          <ul class="room-list">
-            <li>TV Presenting</li><li>Field Reporting</li><li>Investigative Journalism</li><li>Live Event Hosting</li><li>Master of Ceremonies</li>
-          </ul>
-        </span>
-        <span class="door-leaf">
-          <span class="sign"><i></i>ON AIR</span>
-          <span class="leaf-name">Broadcast &amp; On-Air</span>
-          <span class="knob" aria-hidden="true"></span>
-          <span class="door-foot"><span class="door-num">01</span><span class="door-plate">THE<br>STUDIO</span></span>
-        </span>
-      </button>
-
-      <button class="door reveal" type="button" aria-expanded="false">
-        <span class="door-room">
-          <span class="room-kicker">ROOM 02</span>
-          <span class="room-name">Voice &amp; Audio</span>
-          <ul class="room-list">
-            <li>Professional Voice-Over</li><li>Cinematic Dubbing</li><li>Podcast Production</li><li>Audio Scripting</li>
-          </ul>
-        </span>
-        <span class="door-leaf">
-          <span class="sign"><i></i>REC</span>
-          <span class="leaf-name">Voice &amp; Audio</span>
-          <span class="knob" aria-hidden="true"></span>
-          <span class="door-foot"><span class="door-num">02</span><span class="door-plate">THE<br>BOOTH</span></span>
-        </span>
-      </button>
-
-      <button class="door reveal" type="button" aria-expanded="false">
-        <span class="door-room">
-          <span class="room-kicker">ROOM 03</span>
-          <span class="room-name">Content &amp; Writing</span>
-          <ul class="room-list">
-            <li>Creative Scriptwriting</li><li>Digital Storytelling</li><li>Content Strategy</li><li>Media Production</li>
-          </ul>
-        </span>
-        <span class="door-leaf">
-          <span class="sign"><i></i>DESK</span>
-          <span class="leaf-name">Content &amp; Writing</span>
-          <span class="knob" aria-hidden="true"></span>
-          <span class="door-foot"><span class="door-num">03</span><span class="door-plate">THE<br>DESK</span></span>
-        </span>
-      </button>
-    </div>
-    <p class="door-hint">OPEN A DOOR</p>
-  </div>
 </section>
 
   <section class="hall" id="hall" aria-label="The hall">
@@ -541,16 +575,17 @@ ul{margin:0;padding:0;list-style:none}
       <div class="wall wall-r" aria-hidden="true"></div>
       <div class="ceil" aria-hidden="true"></div>
       <div class="floor" aria-hidden="true"></div>
+      <div class="arch" aria-hidden="true"><div class="arch-in"></div></div>
 
-      <figure class="work bare" data-side="l" data-z="2240" style="--wz:1400px">
+      <figure class="work plate" data-side="l" data-z="2240">
         <figcaption class="work-cap">
           <span class="work-k">THE HALL</span>
-          <span class="work-t">The work on the walls.</span>
-          <span class="work-p">Keep scrolling. The camera walks the hall and stops at each piece.</span>
+          <span class="work-t">Walk the hall.</span>
+          <span class="work-p">Every room of her work hangs on these walls. Keep scrolling: the camera walks the corridor and stops at each piece.</span>
         </figcaption>
       </figure>
 
-      <figure class="work" data-side="r" data-z="3680" style="--wz:2300px">
+      <figure class="work photo" data-side="r" data-z="3680">
         <img src="assets/award-ebdaa.jpg" alt="Nayera Saeed holding her certificate at the Ebda'a youth festival awards">
         <figcaption class="work-cap">
           <span class="work-k">FRAME 01</span>
@@ -559,16 +594,16 @@ ul{margin:0;padding:0;list-style:none}
         </figcaption>
       </figure>
 
-      <figure class="work" data-side="l" data-z="5120" style="--wz:3200px">
+      <figure class="work photo" data-side="l" data-z="5120">
         <img src="assets/nayera-1.jpg" alt="Nayera Saeed holding a certificate with a UN Egypt representative at the Shabab Balad Academy handover">
         <figcaption class="work-cap">
           <span class="work-k">FRAME 02</span>
-          <span class="work-t">UN Egypt & UNICEF, Shabab Balad Academy.</span>
+          <span class="work-t">UN Egypt &amp; UNICEF.</span>
           <span class="work-p">Certificate handover with the Shabab Balad Academy, United Nations Egypt.</span>
         </figcaption>
       </figure>
 
-      <figure class="work" data-side="r" data-z="6560" style="--wz:4100px">
+      <figure class="work photo" data-side="r" data-z="6560">
         <img src="assets/nayera-2.jpg" alt="Nayera Saeed holding a certificate beside another guest in a hall">
         <figcaption class="work-cap">
           <span class="work-k">FRAME 03</span>
@@ -577,7 +612,7 @@ ul{margin:0;padding:0;list-style:none}
         </figcaption>
       </figure>
 
-      <figure class="work" data-side="l" data-z="8000" style="--wz:5000px">
+      <figure class="work photo" data-side="l" data-z="8000">
         <img src="assets/nayera-3.jpg" alt="Nayera Saeed receiving a book from a writer at a cultural event">
         <figcaption class="work-cap">
           <span class="work-k">FRAME 04</span>
@@ -586,25 +621,25 @@ ul{margin:0;padding:0;list-style:none}
         </figcaption>
       </figure>
 
-      <figure class="work" data-side="r" data-z="9440" style="--wz:5900px">
+      <figure class="work photo" data-side="r" data-z="9440">
         <img src="assets/nayera-4.jpg" alt="Nayera Saeed on stage holding a Digital Creator Initiative card">
         <figcaption class="work-cap">
           <span class="work-k">FRAME 05</span>
           <span class="work-t">Digital Creator Initiative.</span>
-          <span class="work-p">On stage with the initiative card (مبادرة المبدع الرقمي).</span>
+          <span class="work-p">On stage with the initiative card.</span>
         </figcaption>
       </figure>
 
-      <figure class="work" data-side="l" data-z="10880" style="--wz:6800px">
+      <figure class="work photo" data-side="l" data-z="10880">
         <img src="assets/nayera-5.jpg" alt="Nayera Saeed holding a certificate and a medal box in front of the Cairo Free Festival for the Arab Child banner">
         <figcaption class="work-cap">
           <span class="work-k">FRAME 06</span>
           <span class="work-t">Cairo Free Festival for the Arab Child.</span>
-          <span class="work-p">Third edition (مهرجان القاهرة الحرة للطفل العربي - الدورة الثالثة).</span>
+          <span class="work-p">Third edition.</span>
         </figcaption>
       </figure>
 
-      <figure class="work" data-side="r" data-z="12320" style="--wz:7700px">
+      <figure class="work photo" data-side="r" data-z="12320">
         <img src="assets/nayera-6.jpg" alt="Nayera Saeed at a podium on a stage beside the Egyptian flag">
         <figcaption class="work-cap">
           <span class="work-k">FRAME 07</span>
@@ -613,8 +648,10 @@ ul{margin:0;padding:0;list-style:none}
         </figcaption>
       </figure>
 
-      <figure class="work" data-side="l" data-z="13760" style="--wz:8600px">
-        <img src="assets/dubbing-poster.jpg" alt="Frame from the animated film Nayera dubbed">
+      <figure class="work video" data-side="l" data-z="13760">
+        <video controls preload="none" playsinline poster="assets/dubbing-poster.jpg">
+          <source src="assets/dubbing.mp4" type="video/mp4">
+        </video>
         <figcaption class="work-cap">
           <span class="work-k">FRAME 08</span>
           <span class="work-t">Cinematic dubbing.</span>
@@ -622,7 +659,7 @@ ul{margin:0;padding:0;list-style:none}
         </figcaption>
       </figure>
 
-      <figure class="work bare" data-side="l" data-z="15200" style="--wz:9500px">
+      <figure class="work bare" data-side="r" data-z="15200">
         <figcaption class="work-cap">
           <span class="work-k">FRAME 09</span>
           <span class="work-num">95+</span>
@@ -631,198 +668,201 @@ ul{margin:0;padding:0;list-style:none}
         </figcaption>
       </figure>
 
-      <figure class="work bare" data-side="r" data-z="16640" style="--wz:10400px">
+      <figure class="work bare" data-side="l" data-z="16640">
         <figcaption class="work-cap">
           <span class="work-k">FRAME 10</span>
           <span class="work-num">35+</span>
-          <span class="work-t">voice clients.</span>
-          <span class="work-p">Audiobooks, recorded call systems, commercials and branded audio productions.</span>
+          <span class="work-t">clients voiced.</span>
+          <span class="work-p">Audiobooks, recorded call systems, commercial advertisements and branded audio productions.</span>
         </figcaption>
       </figure>
-      <div class="arch" aria-hidden="true"></div>
+
+      <figure class="work plate" data-side="r" data-z="18080">
+        <figcaption class="work-cap">
+          <span class="work-k">ROOM 01</span>
+          <span class="work-t">Broadcast &amp; On-Air</span>
+          <ul class="work-list">
+            <li>TV Presenting</li>
+            <li>Field Reporting</li>
+            <li>Investigative Journalism</li>
+            <li>Live Event Hosting</li>
+            <li>Master of Ceremonies</li>
+          </ul>
+        </figcaption>
+      </figure>
+
+      <figure class="work plate" data-side="l" data-z="19520">
+        <figcaption class="work-cap">
+          <span class="work-k">ROOM 02</span>
+          <span class="work-t">Voice &amp; Audio</span>
+          <ul class="work-list">
+            <li>Professional Voice-Over</li>
+            <li>Cinematic Dubbing</li>
+            <li>Podcast Production</li>
+            <li>Audio Scripting</li>
+          </ul>
+        </figcaption>
+      </figure>
+
+      <figure class="work plate" data-side="r" data-z="20960">
+        <figcaption class="work-cap">
+          <span class="work-k">ROOM 03</span>
+          <span class="work-t">Content &amp; Writing</span>
+          <ul class="work-list">
+            <li>Creative Scriptwriting</li>
+            <li>Digital Storytelling</li>
+            <li>Content Strategy</li>
+            <li>Media Production</li>
+          </ul>
+        </figcaption>
+      </figure>
+
+      <figure class="work plate" data-side="l" data-z="22400">
+        <figcaption class="work-cap">
+          <span class="work-k">THE BOOTH</span>
+          <span class="work-t">Inside the booth.</span>
+          <span class="work-p">Professional voice-over for 35+ clients across audiobooks, recorded call systems, commercial advertisements and branded audio productions.</span>
+          <ul class="work-list">
+            <li>RADIO - Radio drama "From the Heart of the Story", National Media Authority, General Program Radio 107.4 FM.</li>
+            <li>AWARD - Cinematic dubbing, 3rd Place, Dubbing Competition, Cairo International Festival for the Arab Child (Ministry of Culture).</li>
+            <li>2026 - Voice acting and dubbing, Persona Workshops, mentored by Moawad Ismaiel.</li>
+          </ul>
+        </figcaption>
+      </figure>
+
+      <figure class="work plate" data-side="r" data-z="23840">
+        <figcaption class="work-cap">
+          <span class="work-k">PRESENT · EGYPT GLOBAL FILMS COMPANY</span>
+          <span class="work-t">Digital Archivist.</span>
+        </figcaption>
+      </figure>
+
+      <figure class="work plate" data-side="l" data-z="25280">
+        <figcaption class="work-cap">
+          <span class="work-k">2024 - 2026 · MINISTRY OF YOUTH AND SPORTS</span>
+          <span class="work-t">Organizer &amp; Guest Speaker.</span>
+          <span class="work-p">Organizing team member for five initiatives; hosted their events and interviewed initiative officials on camera:</span>
+          <ul class="work-list">
+            <li>Digital Creator - A Generation Narrates, with Bayt Al-Hikma Foundation for Culture.</li>
+            <li>CodeCamp, with Misr El Kheir Foundation and Mawaheb Training and Skills Development Foundation.</li>
+            <li>The 4th International Youth Forum on Artificial Intelligence 2026.</li>
+            <li>Nile Ship for Arab Youth, with the League of Arab States.</li>
+            <li>Arab Youth Salon for Artificial Intelligence and Entrepreneurship, with the League of Arab States.</li>
+          </ul>
+        </figcaption>
+      </figure>
+
+      <figure class="work plate" data-side="r" data-z="26720">
+        <figcaption class="work-cap">
+          <span class="work-k">2022 - 2026 · FREELANCE</span>
+          <span class="work-t">Voice-Over Artist.</span>
+          <span class="work-p">Voice-over for 35+ clients across audiobooks, recorded call systems, commercial advertisements and branded audio productions. Narrated the radio drama "From the Heart of the Story" for the National Media Authority, broadcast on the General Program Radio Station (107.4 FM).</span>
+        </figcaption>
+      </figure>
+
+      <figure class="work plate" data-side="l" data-z="28160">
+        <figcaption class="work-cap">
+          <span class="work-k">2020 - 2026 · ARAB HOUSE OF POETRY</span>
+          <span class="work-t">Event Host, Moderator &amp; MC.</span>
+          <span class="work-p">Moderated and hosted 95+ poetry and cultural events, led media coverage and moderated discussions with more than 200 writers, literary critics and poets from across the Arab world, including Ahmed Abdel Muti Hijazi and the Syrian poet Abdul Qader Al-Husni.</span>
+        </figcaption>
+      </figure>
+
+      <figure class="work plate" data-side="r" data-z="29600">
+        <figcaption class="work-cap">
+          <span class="work-k">ALSO ON THE RECORD</span>
+          <span class="work-t">The other rooms.</span>
+          <ul class="work-list">
+            <li>2020 - 2026 · Linguistic Editor - corrected and finalized scripts for 10+ theatrical plays, professional and amateur groups.</li>
+            <li>2023 · Dar Al-Hilal - Investigative Journalist &amp; Voice-Over Artist.</li>
+            <li>Ongoing · Ahmed Shawqi Museum - Workshop Coordinator, Arabic poetry and literary criticism.</li>
+          </ul>
+        </figcaption>
+      </figure>
+
+      <figure class="work plate" data-side="l" data-z="31040">
+        <figcaption class="work-cap">
+          <span class="work-k">EBDA'A · SEASONS 11 AND 12</span>
+          <span class="work-t">Finalist, twice.</span>
+          <ul class="work-list">
+            <li>2023 · Finalist, Ebda'a Season 12 - produced an independent TV report reaching the final national judging stage.</li>
+            <li>2022 · Finalist, Ebda'a Season 11 - independently produced and presented a full TV report qualifying for the final national judging panel.</li>
+          </ul>
+        </figcaption>
+      </figure>
+
+      <figure class="work plate" data-side="r" data-z="32480">
+        <figcaption class="work-cap">
+          <span class="work-k">BEYOND THE COMPETITION</span>
+          <span class="work-t">Also on the record.</span>
+          <ul class="work-list">
+            <li>2025 · Egyptian Youth Delegate, Arab Brotherhood Conference, Morocco - represented Egypt in the official bilateral cultural exchange programme.</li>
+            <li>2026 · Digital Content Finalist, Al-Rawi Award.</li>
+            <li>2024 · Host, Dar Al Uloom Faculty Graduation Ceremony, Cairo University.</li>
+          </ul>
+        </figcaption>
+      </figure>
+
+      <figure class="work plate" data-side="l" data-z="33920">
+        <figcaption class="work-cap">
+          <span class="work-k">CAIRO UNIVERSITY · DAR AL-ULUM</span>
+          <span class="work-t">Where it was learned.</span>
+          <ul class="work-list">
+            <li>M.A. Candidate - Rhetoric, Literary Criticism and Comparative Literature. Cairo University, Faculty of Dar Al-Ulum, Giza, Egypt.</li>
+            <li>B.A. - Faculty of Dar Al-Ulum, Cairo University, Cairo, Egypt.</li>
+          </ul>
+        </figcaption>
+      </figure>
+
+      <figure class="work plate" data-side="r" data-z="35360">
+        <figcaption class="work-cap">
+          <span class="work-k">TRAINING &amp; CERTIFICATIONS</span>
+          <span class="work-t">Studio and screen.</span>
+          <ul class="work-list">
+            <li>Voice Acting &amp; Dubbing - Persona Workshops, Ministry of Youth &amp; Sports, mentored by Moawad Ismaiel (2026).</li>
+            <li>Social Media Workshop - Youssef Chahine Foundation with Drosos.</li>
+            <li>Comprehensive Media Training - Maspero, Egyptian Radio and Television Union (2022).</li>
+            <li>Voice-Over Workshop - Television and Radio Presentation Programme, "Power in Our Youth", Supreme Council of Culture.</li>
+            <li>Voice-Over Course - Al-Ahram Journal.</li>
+          </ul>
+        </figcaption>
+      </figure>
+
+      <figure class="work plate" data-side="l" data-z="36800">
+        <figcaption class="work-cap">
+          <span class="work-k">ELSEWHERE ON CAMPUS</span>
+          <span class="work-t">Three more rooms.</span>
+          <ul class="work-list">
+            <li>Team Leader - Dar Al Uloom Theatre Group, Cairo University.</li>
+            <li>Projects Management Member - Enactus Cairo University.</li>
+            <li>Social Media Team Member - YLY Initiative.</li>
+          </ul>
+        </figcaption>
+      </figure>
+
+      <figure class="work contact" data-side="r" data-z="38240">
+        <figcaption class="work-cap">
+          <span class="work-k">GET IN TOUCH</span>
+          <span class="work-t">Got a script? Let's record it together.</span>
+          <span class="work-p">Email is the preferred way to get in touch - usual reply within one working day.</span>
+          <a class="work-mail" href="mailto:Nayerasaeed86@gmail.com">Nayerasaeed86@gmail.com <span aria-hidden="true">&#8599;</span></a>
+          <span class="work-meta">CAIRO, EGYPT &nbsp;·&nbsp; ARABIC - FUSHA</span>
+        </figcaption>
+      </figure>
 
     </div>
+
     <div class="hall-head" aria-hidden="true">
       <span>Gallery</span>
       <span class="mid">NAYERA SAEED<small>Selected works</small></span>
       <span>All works</span>
     </div>
     <div class="side-tab" aria-hidden="true"><span>Selected works</span></div>
-    <div class="hall-fade" aria-hidden="true"></div>
+    <div class="hall-bar" aria-hidden="true"><i></i></div>
   </div>
   </section>
 
-<section class="sec voice" id="voice">
-  <div class="wrap voice-grid">
-    <div class="video-card reveal">
-      <video controls preload="none" playsinline poster="assets/dubbing-poster.jpg" width="1280" height="720">
-        <source src="assets/dubbing.mp4" type="video/mp4">
-        Your browser does not support video playback.
-      </video>
-      <div class="video-cap"><span>DUBBING CLIP — 22 SECONDS</span><span>VOICE / DUBBING</span></div>
-    </div>
-    <div class="reveal">
-      <h2>Inside the booth.</h2>
-      <p class="lede">Professional voice-over for 35+ clients across audiobooks, recorded call systems, commercial advertisements and branded audio productions.</p>
-      <ul class="credits">
-        <li><b>RADIO</b><span>Radio drama “From the Heart of the Story” — National Media Authority, General Program Radio 107.4 FM.</span></li>
-        <li><b>AWARD</b><span>Cinematic dubbing — 3rd Place, Dubbing Competition, Cairo International Festival for the Arab Child (Ministry of Culture).</span></li>
-        <li><b>2026</b><span>Voice acting and dubbing — Persona Workshops, mentored by Moawad Ismaiel.</span></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section class="journey" id="journey">
-  <div class="wrap journey-grid">
-    <div class="journey-side">
-      <h2 class="h2">Let's go<br>back in time.</h2>
-      <div class="year-now" id="yearNow">2026</div>
-      <div class="year-note">A WORKING TIMELINE</div>
-    </div>
-    <div class="tl">
-      <article class="tl-item reveal" data-year="2026">
-        <div class="tl-meta"><span class="tl-year">PRESENT</span><span class="tl-org">EGYPT GLOBAL FILMS COMPANY</span></div>
-        <h3 class="tl-role">Digital Archivist</h3>
-      </article>
-      <article class="tl-item reveal" data-year="2024">
-        <div class="tl-meta"><span class="tl-year">2024 — 2026</span><span class="tl-org">MINISTRY OF YOUTH AND SPORTS</span></div>
-        <h3 class="tl-role">Organizer &amp; Guest Speaker</h3>
-        <p class="tl-body">Organizing team member for five initiatives; hosted their events and interviewed initiative officials on camera:</p>
-        <ul class="tl-list">
-          <li>Digital Creator — A Generation Narrates, with Bayt Al-Hikma Foundation for Culture.</li>
-          <li>CodeCamp, with Misr El Kheir Foundation and Mawaheb Training and Skills Development Foundation.</li>
-          <li>The 4th International Youth Forum on Artificial Intelligence 2026.</li>
-          <li>Nile Ship for Arab Youth, with the League of Arab States.</li>
-          <li>Arab Youth Salon for Artificial Intelligence and Entrepreneurship, with the League of Arab States.</li>
-        </ul>
-      </article>
-      <article class="tl-item reveal" data-year="2022">
-        <div class="tl-meta"><span class="tl-year">2022 — 2026</span><span class="tl-org">FREELANCE</span></div>
-        <h3 class="tl-role">Voice-Over Artist</h3>
-        <p class="tl-body">Voice-over for 35+ clients across audiobooks, recorded call systems, commercial advertisements and branded audio productions. Narrated the radio drama “From the Heart of the Story” for the National Media Authority, broadcast on the General Program Radio Station (107.4 FM).</p>
-      </article>
-      <article class="tl-item reveal" data-year="2020">
-        <div class="tl-meta"><span class="tl-year">2020 — 2026</span><span class="tl-org">ARAB HOUSE OF POETRY · CULTURAL DEVELOPMENT FUND</span></div>
-        <h3 class="tl-role">Event Host, Moderator &amp; MC</h3>
-        <p class="tl-body">Moderated and hosted 95+ poetry and cultural events, led media coverage and moderated discussions with more than 200 writers, literary critics and poets from across the Arab world, including Ahmed Abdel Muti Hijazi and Syrian poet Abdul Qader Al-Husni.</p>
-      </article>
-      <article class="tl-item reveal" data-year="2020">
-        <div class="tl-meta"><span class="tl-year">2020 — 2026</span><span class="tl-org">PROFESSIONAL AND AMATEUR GROUPS</span></div>
-        <h3 class="tl-role">Linguistic Editor</h3>
-        <p class="tl-body">Corrected and finalized scripts for 10+ theatrical plays, covering professional and amateur groups.</p>
-      </article>
-      <article class="tl-item reveal" data-year="2023">
-        <div class="tl-meta"><span class="tl-year">2023</span><span class="tl-org">DAR AL-HILAL</span></div>
-        <h3 class="tl-role">Investigative Journalist &amp; Voice-Over Artist</h3>
-      </article>
-      <article class="tl-item reveal" data-year="2022">
-        <div class="tl-meta"><span class="tl-year">ONGOING</span><span class="tl-org">AHMED SHAWQI MUSEUM</span></div>
-        <h3 class="tl-role">Workshop Coordinator</h3>
-        <p class="tl-body">Coordinated workshops focused on Arabic poetry and literary criticism.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="sec records" id="records">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <h2 class="h2">Records on<br>the wall.</h2>
-      <p>National competitions, festivals and the rooms where the work was judged.</p>
-    </div>
-    <div class="rec-lead reveal">
-      <div>
-        <span class="rec-badge" aria-hidden="true">1</span>
-        <h3>First Place — Best TV Correspondent, national level</h3>
-        <p>Ebda'a National Competition, Ministry of Youth and Sports — Season 13 (2024–2025).</p>
-      </div>
-      <figure class="rec-photo">
-        <img src="assets/award-ebdaa.jpg" alt="Nayera Saeed at the Ebda'a awards, Season 13" width="720" height="900" decoding="async">
-        <figcaption>AT THE EBDA'A YOUTH FESTIVAL AWARDS — SEASON 13</figcaption>
-      </figure>
-    </div>
-    <div class="rec-list">
-      <div class="rec-row reveal">
-        <span class="idx">02</span>
-        <div><h4>Finalist — Ebda'a, Season 12 (2023)</h4><p>Produced an independent TV report reaching the final national judging stage.</p></div>
-      </div>
-      <div class="rec-row reveal">
-        <span class="idx">03</span>
-        <div><h4>Finalist — Ebda'a, Season 11 (2022)</h4><p>Independently produced and presented a full TV report qualifying for the final national judging panel.</p></div>
-      </div>
-      <div class="rec-row reveal">
-        <span class="idx">04</span>
-        <div><h4>Egyptian Youth Delegate — Arab Brotherhood Conference, Morocco (2025)</h4><p>Represented Egypt in the official bilateral cultural exchange programme.</p></div>
-      </div>
-      <div class="rec-row reveal">
-        <span class="idx">05</span>
-        <div><h4>Digital Content Finalist — Al-Rawi Award 2026</h4><p>And 3rd Place — Dubbing Competition, Cairo International Festival for the Arab Child (Ministry of Culture).</p></div>
-      </div>
-      <div class="rec-row reveal">
-        <span class="idx">06</span>
-        <div><h4>Host — Dar Al Uloom Faculty Graduation Ceremony, Cairo University (2024)</h4></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="sec ground">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <h2 class="h2">Where it<br>was learned.</h2>
-      <p>Academic grounding in Arabic language and literature, plus studio training.</p>
-    </div>
-    <div class="ground-grid">
-      <div class="reveal">
-        <h3>EDUCATION</h3>
-        <div class="edu">
-          <h4>M.A. Candidate — Rhetoric, Literary Criticism and Comparative Literature</h4>
-          <p>Cairo University — Faculty of Dar Al-Ulum, Giza, Egypt</p>
-        </div>
-        <div class="edu">
-          <h4>B.A. — Faculty of Dar Al-Ulum</h4>
-          <p>Cairo University, Cairo, Egypt</p>
-        </div>
-      </div>
-      <div class="reveal">
-        <h3>TRAINING &amp; CERTIFICATIONS</h3>
-        <ul class="trains">
-          <li><span>Voice Acting &amp; Dubbing — Persona Workshops (Ministry of Youth &amp; Sports), mentored by Moawad Ismaiel</span><span class="yr">2026</span></li>
-          <li><span>Social Media Workshop — Youssef Chahine Foundation with Drosos</span></li>
-          <li><span>Comprehensive Media Training — Maspero (Egyptian Radio and Television Union)</span><span class="yr">2022</span></li>
-          <li><span>Voice-Over Workshop — Television and Radio Presentation Programme, “Power in Our Youth”, Supreme Council of Culture</span></li>
-          <li><span>Voice-Over Course — Al-Ahram Journal</span></li>
-        </ul>
-      </div>
-    </div>
-    <div class="roles-line reveal">
-      <span>Team Leader — Dar Al Uloom Theatre Group, Cairo University</span>
-      <span>Projects Management Member — Enactus Cairo University</span>
-      <span>Social Media Team Member — YLY Initiative</span>
-    </div>
-  </div>
-</section>
-
-<section class="contact" id="contact">
-  <div class="wrap">
-    <h2>Got a script? Let's record it together.</h2>
-    <a class="mail" href="mailto:Nayerasaeed86@gmail.com">Nayerasaeed86@gmail.com <span aria-hidden="true">↗</span></a>
-    <p class="note">EMAIL IS THE PREFERRED WAY TO GET IN TOUCH — USUAL REPLY WITHIN ONE WORKING DAY</p>
-    <div class="contact-meta">
-      <div><span>LOCATION</span> &nbsp;Cairo, Egypt</div>
-      <div><span>LANGUAGE</span> &nbsp;Arabic — Fusha</div>
-    </div>
-  </div>
-</section>
 </main>
-
-<footer class="foot">
-  <div class="wrap foot-inner">
-    <span>NAYERA SAEED — PORTFOLIO 2026</span>
-    <span>© 2026 NAYERA SAEED. ALL RIGHTS RESERVED.</span>
-  </div>
-</footer>
 
 <script>
 (function(){
@@ -904,6 +944,7 @@ ul{margin:0;padding:0;list-style:none}
         w._z = z;
         w._cam = z - stop;
         w._yaw = sign * (mob ? 6 : 7.5);
+        w.style.setProperty('--wz', z + 'px');
       }
     }
     function hallMeasure(){
@@ -931,12 +972,31 @@ ul{margin:0;padding:0;list-style:none}
         var kk = h < .3 ? ease(h / .3) : (h > .7 ? ease((1 - h) / .3) : 1);
         yaw = works[i]._yaw * kk;
       }
+      if(hbar){ hbar.style.width = (p * 100).toFixed(1) + '%'; }
       world.style.setProperty('--cam', cam.toFixed(1) + 'px');
       world.style.setProperty('--yaw', yaw.toFixed(2) + 'deg');
       for(var j = 0; j < n; j++){
         works[j].style.visibility = (works[j]._z - cam) < 150 ? 'hidden' : 'visible';
       }
     }
+    works.forEach(function(w){
+      var r = document.createElement('div');
+      r.className = 'refl';
+      r.setAttribute('aria-hidden','true');
+      r.style.setProperty('--wx', w.getAttribute('data-side') === 'l' ? '-500px' : '500px');
+      r.style.setProperty('--wz', w.getAttribute('data-z') + 'px');
+      world.insertBefore(r, w);
+    });
+    var pads = [[-120,2600],[160,4200],[-190,6000],[110,7600],[-60,9400],[210,11200],[-160,13200],[80,15200],[-210,17600],[140,20000],[-90,22800],[180,25200],[-140,28000],[100,31000]];
+    pads.forEach(function(p){
+      var l = document.createElement('div');
+      l.className = 'lily';
+      l.setAttribute('aria-hidden','true');
+      l.style.setProperty('--lx', p[0] + 'px');
+      l.style.setProperty('--lz', p[1] + 'px');
+      world.appendChild(l);
+    });
+    var hbar = hall.querySelector('.hall-bar i');
     hallMeasure();
     window.addEventListener('resize', function(){ hallMeasure(); hallUpdate(); });
     window.addEventListener('load', function(){ hallMeasure(); hallUpdate(); });
