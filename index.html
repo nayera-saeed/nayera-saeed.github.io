@@ -184,7 +184,7 @@ ul{margin:0;padding:0;list-style:none}
   font-size:9.5px;letter-spacing:.24em;color:var(--paper);
 }
 .sign i{width:5px;height:5px;border-radius:50%;background:var(--accent)}
-.leaf-name{font-family:var(--ff-display);font-size:clamp(16px,1.6vw,23px);line-height:1.04;letter-spacing:-.01em;color:rgba(241,232,219,.74);max-width:80%}
+.leaf-name{position:absolute;inset-inline:15%;inset-block:15% 30%;display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--ff-display);font-size:clamp(16px,1.6vw,23px);line-height:1.06;letter-spacing:-.01em;color:rgba(241,232,219,.72)}
 .door-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
 .door-num{font-family:var(--ff-display);font-size:clamp(28px,3vw,44px);line-height:.8;color:rgba(241,232,219,.22)}
 .door-plate{font-size:11px;letter-spacing:.2em;color:var(--paper-dim);text-align:end}
@@ -322,7 +322,7 @@ ul{margin:0;padding:0;list-style:none}
   .door-foot{margin-inline-start:auto;order:4;flex:none}
   .door-num{display:none}
   .door-plate{display:none}
-  .leaf-name{order:2;font-size:11px;letter-spacing:.02em;color:var(--paper-dim);max-width:none}
+  .leaf-name{position:static;inset:auto;display:inline;text-align:start;order:2;font-size:11px;letter-spacing:.02em;color:var(--paper-dim)}
   .door-room{
     order:2;position:relative;inset:auto;max-height:0;overflow:hidden;padding:0 16px;gap:7px;
     transition:max-height .5s var(--ease),padding .5s var(--ease);background:none;
