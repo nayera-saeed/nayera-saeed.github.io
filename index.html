@@ -885,7 +885,7 @@ ul{margin:0;padding:0;list-style:none}
       var p = (y - hallTop) / hallSpan;
       p = p < 0 ? 0 : (p > 1 ? 1 : p);
       var n = works.length, cyc = 2.4;
-      var u = p * n * cyc;
+      var u = p * (n * cyc - 0.7);
       var i = Math.floor(u / cyc); if(i > n - 1){ i = n - 1; }
       var ph = u - i * cyc;
       var prevCam = i === 0 ? 0 : works[i - 1]._cam;
