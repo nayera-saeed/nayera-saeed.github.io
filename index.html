@@ -197,47 +197,36 @@ ul{margin:0;padding:0;list-style:none}
 .door.is-open .knob{opacity:0}
 .door-hint{margin-block-start:14px;font-size:11px;letter-spacing:.2em;color:var(--mute)}
 
-/* ---------- hall: travelling gallery ---------- */
-.hall{position:relative;background:var(--ink);height:560vh}
-.hall-stage{position:sticky;inset-block-start:0;height:100svh;overflow:hidden;perspective:900px;perspective-origin:50% 46%}
-.hall-world{position:absolute;inset:0;transform-style:preserve-3d;transform:translateZ(var(--cam,0px));will-change:transform}
-.hw{
-  position:absolute;inset-block-start:46%;inset-inline-start:50%;
-  width:min(70vw,820px);height:min(74vh,560px);
-  transform:translate(-50%,-50%) translate3d(var(--x,0px),var(--y,0px),var(--z,0px));
-  background:#0B1917;border:1px solid rgba(243,235,221,.22);padding:12px;
-  box-shadow:0 40px 90px rgba(0,0,0,.7),inset 0 0 0 1px rgba(243,235,221,.08);
+/* ---------- hall: travelling corridor ---------- */
+.hall{position:relative;background:var(--ink);height:1300vh}
+.hall-stage{position:sticky;inset-block-start:0;height:100svh;overflow:hidden;perspective:900px;perspective-origin:50% 50%;
+  background:radial-gradient(70% 55% at 50% 50%,#0C2225 0%,#08191C 62%,#050F11 100%)}
+.hall-world{position:absolute;inset:0;transform-style:preserve-3d;transform:translate3d(0,0,var(--cam,0px)) rotateY(var(--yaw,0deg));will-change:transform}
+.wall{position:absolute;inset-block-start:50%;inset-inline-start:50%;width:11000px;height:1200px;margin-block-start:-600px;margin-inline-start:-5500px;
+  background:repeating-linear-gradient(90deg,rgba(243,235,221,.055) 0 1px,transparent 1px 320px),linear-gradient(180deg,#0E282B,#091B1D 55%,#061214)}
+.wall-l{transform:translate3d(-460px,0,-5500px) rotateY(90deg)}
+.wall-r{transform:translate3d(460px,0,-5500px) rotateY(-90deg)}
+.floor,.ceil{position:absolute;inset-block-start:50%;inset-inline-start:50%;width:920px;height:11000px;margin-inline-start:-460px;margin-block-start:-5500px}
+.floor{transform:translate3d(0,480px,-5500px) rotateX(90deg);background:linear-gradient(180deg,#0A1E20,#061416 60%,#041012)}
+.ceil{transform:translate3d(0,-480px,-5500px) rotateX(-90deg);
+  background:repeating-linear-gradient(0deg,rgba(240,212,155,.15) 0 3px,transparent 3px 460px),linear-gradient(180deg,#0A1E20,#051113)}
+.work{position:absolute;inset-block-start:50%;inset-inline-start:50%;width:860px;height:600px;margin:-300px 0 0 -430px;
+  transform:translate3d(var(--wx),0,calc(-1 * var(--wz))) rotateY(var(--wr));
+  background:#0B1917;border:1px solid rgba(243,235,221,.2);padding:14px;
   display:flex;flex-direction:column;backface-visibility:hidden;
-}
-.hw img{width:100%;flex:1 1 auto;min-height:0;object-fit:cover;object-position:50% 22%}
-.hw-body{position:static;inset:auto;margin-block-start:10px;padding:12px 14px 2px;background:none;border:0;border-block-start:1px solid rgba(243,235,221,.16)}
-.hw-k{display:block;font-size:10px;letter-spacing:.24em;color:var(--accent);margin-block-end:6px}
-.hw-t{display:block;font-family:var(--ff-display);font-size:clamp(20px,2.4vw,34px);line-height:1.02;letter-spacing:-.01em}
-.hw-p{display:block;margin-block-start:8px;font-size:13px;line-height:1.45;color:var(--paper-dim);max-width:44ch}
-.hw.bare{justify-content:center;align-items:center;text-align:center;padding:clamp(20px,4vw,44px)}
-.hw.bare .hw-body{margin-block-start:0;border:0;padding:0}
-.hw.bare .hw-k{margin-block-end:14px}
-.hw.bare .hw-t{font-size:clamp(34px,6vw,78px);line-height:.96}
-.hw-num{display:block;font-family:var(--ff-display);font-size:clamp(56px,9vw,120px);line-height:.85;color:var(--paper);margin-block-end:10px}
-.hw-side{
-  position:absolute;inset-block-start:46%;inset-inline-start:50%;width:190px;height:250px;
-  transform:translate(-50%,-50%) translate3d(var(--x),var(--y),var(--z)) rotateY(var(--r,26deg));
-  border:1px solid rgba(243,235,221,.2);background:#0C1C1A;
-  box-shadow:inset 0 0 0 1px rgba(217,164,74,.22),0 30px 60px rgba(0,0,0,.6);
-  display:grid;place-items:center;font-size:11px;letter-spacing:.2em;color:rgba(243,235,221,.66);
-  backface-visibility:hidden;
-}
-.hall-fade{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 46%,transparent 46%,rgba(8,25,28,.92) 100%)}
-@media (max-width:760px){
-  .hall{height:440vh}
-  .hw{width:96vw;height:min(70vh,600px);padding:9px}
-  .hw-body{margin-block-start:8px;padding:9px 2px 0}
-  .hw.bare .hw-t{font-size:clamp(30px,8.4vw,46px)}
-  .hw-num{font-size:clamp(48px,15vw,72px)}
-  .hw-side{display:none}
-  .hall-stage{perspective:760px}
-}
-
+  box-shadow:0 50px 110px rgba(0,0,0,.6),inset 0 0 0 1px rgba(217,164,74,.18)}
+.work[data-side="l"]{--wx:-452px;--wr:90deg}
+.work[data-side="r"]{--wx:452px;--wr:-90deg}
+.work img{width:100%;flex:1 1 auto;min-height:0;object-fit:cover;object-position:50% 25%}
+.work-cap{margin-block-start:12px;padding:12px 16px 4px;border-block-start:1px solid rgba(243,235,221,.16)}
+.work.bare{justify-content:center;align-items:flex-start;padding:clamp(28px,4vw,56px)}
+.work.bare .work-cap{margin:0;padding:0;border:0}
+.work-k{display:block;font-size:10px;letter-spacing:.24em;color:var(--accent);margin-block-end:8px}
+.work-t{display:block;font-family:var(--ff-display);font-size:clamp(22px,2.6vw,38px);line-height:1.02;letter-spacing:-.01em}
+.work.bare .work-t{font-size:clamp(40px,5.4vw,84px);line-height:.94}
+.work-p{display:block;margin-block-start:10px;font-size:14px;line-height:1.5;color:var(--paper-dim);max-width:46ch}
+.work-num{display:block;font-family:var(--ff-display);font-size:clamp(64px,7vw,120px);line-height:.86;color:var(--paper);margin-block-end:6px}
+.hall-fade{position:absolute;inset:0;pointer-events:none;background:radial-gradient(115% 85% at 50% 50%,transparent 52%,rgba(5,15,17,.86) 100%)}
 /* ---------- generic section ---------- */
 .sec{padding:clamp(56px,9vh,120px) 0;position:relative}
 .sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-block-end:clamp(24px,4vh,48px)}
@@ -382,6 +371,24 @@ ul{margin:0;padding:0;list-style:none}
   *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
   .reveal{opacity:1;transform:none}
 }
+
+@media (max-width:899px){
+  .hall{height:1100vh}
+  .hall-stage{perspective:800px}
+  .work{width:300px;height:430px;margin:-215px 0 0 -150px;padding:9px}
+  .work[data-side="l"]{--wx:-270px}
+  .work[data-side="r"]{--wx:270px}
+  .work-cap{margin-block-start:8px;padding:9px 6px 2px}
+  .work.bare{padding:18px}
+  .work.bare .work-t{font-size:clamp(26px,7.2vw,40px)}
+  .work-num{font-size:clamp(44px,13vw,64px)}
+  .work-p{font-size:12px;line-height:1.45}
+  .floor,.ceil{width:540px;margin-inline-start:-270px}
+  .floor{transform:translate3d(0,300px,-5500px) rotateX(90deg)}
+  .ceil{transform:translate3d(0,-300px,-5500px) rotateX(-90deg)}
+  .wall-l{transform:translate3d(-270px,0,-5500px) rotateY(90deg)}
+  .wall-r{transform:translate3d(270px,0,-5500px) rotateY(-90deg)}
+}
 </style>
 </head>
 <body>
@@ -484,58 +491,116 @@ ul{margin:0;padding:0;list-style:none}
   </div>
 </section>
 
-<section class="hall" id="hall" aria-label="The hall">
+  <section class="hall" id="hall" aria-label="The hall">
   <div class="hall-stage">
     <div class="hall-world">
-      <div class="hw bare" data-z="-780" style="--z:-780px">
-        <div class="hw-body">
-          <span class="hw-k">THE HALL</span>
-          <span class="hw-t">The work on the walls.</span>
-          <span class="hw-p">Keep scrolling. The hall moves with you.</span>
-        </div>
-      </div>
-      <div class="hw" data-z="-1560" style="--z:-1560px;--x:-46px">
+      <div class="wall wall-l" aria-hidden="true"></div>
+      <div class="wall wall-r" aria-hidden="true"></div>
+      <div class="ceil" aria-hidden="true"></div>
+      <div class="floor" aria-hidden="true"></div>
+
+      <figure class="work bare" data-side="l" data-z="1400">
+        <figcaption class="work-cap">
+          <span class="work-k">THE HALL</span>
+          <span class="work-t">The work on the walls.</span>
+          <span class="work-p">Keep scrolling. The camera walks the hall and stops at each piece.</span>
+        </figcaption>
+      </figure>
+
+      <figure class="work" data-side="r" data-z="2300">
         <img src="assets/award-ebdaa.jpg" alt="Nayera Saeed holding her certificate at the Ebda'a youth festival awards">
-        <div class="hw-body">
-          <span class="hw-k">FRAME 01</span>
-          <span class="hw-t">First Place, national level.</span>
-          <span class="hw-p">Best TV Correspondent, Ebda'a National Competition, Ministry of Youth and Sports — Season 13 (2024–2025).</span>
-        </div>
-      </div>
-      <div class="hw" data-z="-2340" style="--z:-2340px;--x:52px">
+        <figcaption class="work-cap">
+          <span class="work-k">FRAME 01</span>
+          <span class="work-t">First Place, national level.</span>
+          <span class="work-p">Best TV Correspondent, Ebda'a National Competition, Ministry of Youth and Sports - Season 13 (2024-2025).</span>
+        </figcaption>
+      </figure>
+
+      <figure class="work" data-side="l" data-z="3200">
+        <img src="assets/nayera-1.jpg" alt="Nayera Saeed holding a certificate with a UN Egypt representative at the Shabab Balad Academy handover">
+        <figcaption class="work-cap">
+          <span class="work-k">FRAME 02</span>
+          <span class="work-t">UN Egypt & UNICEF, Shabab Balad Academy.</span>
+          <span class="work-p">Certificate handover with the Shabab Balad Academy, United Nations Egypt.</span>
+        </figcaption>
+      </figure>
+
+      <figure class="work" data-side="r" data-z="4100">
+        <img src="assets/nayera-2.jpg" alt="Nayera Saeed holding a certificate beside another guest in a hall">
+        <figcaption class="work-cap">
+          <span class="work-k">FRAME 03</span>
+          <span class="work-t">Certificate presentation.</span>
+          <span class="work-p">Receiving a certificate at an awards event in Cairo.</span>
+        </figcaption>
+      </figure>
+
+      <figure class="work" data-side="l" data-z="5000">
+        <img src="assets/nayera-3.jpg" alt="Nayera Saeed receiving a book from a writer at a cultural event">
+        <figcaption class="work-cap">
+          <span class="work-k">FRAME 04</span>
+          <span class="work-t">A book, at a cultural event.</span>
+          <span class="work-p">Receiving a signed book from its author.</span>
+        </figcaption>
+      </figure>
+
+      <figure class="work" data-side="r" data-z="5900">
+        <img src="assets/nayera-4.jpg" alt="Nayera Saeed on stage holding a Digital Creator Initiative card">
+        <figcaption class="work-cap">
+          <span class="work-k">FRAME 05</span>
+          <span class="work-t">Digital Creator Initiative.</span>
+          <span class="work-p">On stage with the initiative card (مبادرة المبدع الرقمي).</span>
+        </figcaption>
+      </figure>
+
+      <figure class="work" data-side="l" data-z="6800">
+        <img src="assets/nayera-5.jpg" alt="Nayera Saeed holding a certificate and a medal box in front of the Cairo Free Festival for the Arab Child banner">
+        <figcaption class="work-cap">
+          <span class="work-k">FRAME 06</span>
+          <span class="work-t">Cairo Free Festival for the Arab Child.</span>
+          <span class="work-p">Third edition (مهرجان القاهرة الحرة للطفل العربي - الدورة الثالثة).</span>
+        </figcaption>
+      </figure>
+
+      <figure class="work" data-side="r" data-z="7700">
+        <img src="assets/nayera-6.jpg" alt="Nayera Saeed at a podium on a stage beside the Egyptian flag">
+        <figcaption class="work-cap">
+          <span class="work-k">FRAME 07</span>
+          <span class="work-t">Speaking at an official event.</span>
+          <span class="work-p">At the podium, on stage.</span>
+        </figcaption>
+      </figure>
+
+      <figure class="work" data-side="l" data-z="8600">
         <img src="assets/dubbing-poster.jpg" alt="Frame from the animated film Nayera dubbed">
-        <div class="hw-body">
-          <span class="hw-k">FRAME 02</span>
-          <span class="hw-t">Cinematic dubbing.</span>
-          <span class="hw-p">Character work for animated film, recorded in studio and timed to picture.</span>
-        </div>
-      </div>
-      <div class="hw bare" data-z="-3120" style="--z:-3120px;--x:-40px">
-        <div class="hw-body">
-          <span class="hw-k">FRAME 03</span>
-          <span class="hw-num">95+</span>
-          <span class="hw-t">events hosted.</span>
-          <span class="hw-p">Poetry and cultural nights, moderated across the Arab world — with writers, critics and poets.</span>
-        </div>
-      </div>
-      <div class="hw bare" data-z="-3900" style="--z:-3900px;--x:44px">
-        <div class="hw-body">
-          <span class="hw-k">FRAME 04</span>
-          <span class="hw-num">35+</span>
-          <span class="hw-t">voice clients.</span>
-          <span class="hw-p">Audiobooks, recorded call systems, commercials and branded audio productions.</span>
-        </div>
-      </div>
-      <div class="hw-side" style="--x:-430px;--y:-60px;--z:-700px;--r:34deg">ON AIR</div>
-      <div class="hw-side" style="--x:-430px;--y:80px;--z:-1800px;--r:34deg">REC</div>
-      <div class="hw-side" style="--x:-430px;--y:-40px;--z:-3000px;--r:34deg">2026</div>
-      <div class="hw-side" style="--x:430px;--y:70px;--z:-1200px;--r:-34deg">DESK</div>
-      <div class="hw-side" style="--x:430px;--y:-70px;--z:-2400px;--r:-34deg">STUDIO</div>
-      <div class="hw-side" style="--x:430px;--y:60px;--z:-3600px;--r:-34deg">CAIRO</div>
+        <figcaption class="work-cap">
+          <span class="work-k">FRAME 08</span>
+          <span class="work-t">Cinematic dubbing.</span>
+          <span class="work-p">Character work for animated film, recorded in studio and timed to picture.</span>
+        </figcaption>
+      </figure>
+
+      <figure class="work bare" data-side="l" data-z="9500">
+        <figcaption class="work-cap">
+          <span class="work-k">FRAME 09</span>
+          <span class="work-num">95+</span>
+          <span class="work-t">events hosted.</span>
+          <span class="work-p">Poetry and cultural nights, moderated across the Arab world - with writers, critics and poets.</span>
+        </figcaption>
+      </figure>
+
+      <figure class="work bare" data-side="r" data-z="10400">
+        <figcaption class="work-cap">
+          <span class="work-k">FRAME 10</span>
+          <span class="work-num">35+</span>
+          <span class="work-t">voice clients.</span>
+          <span class="work-p">Audiobooks, recorded call systems, commercials and branded audio productions.</span>
+        </figcaption>
+      </figure>
+
     </div>
     <div class="hall-fade" aria-hidden="true"></div>
   </div>
-</section>
+  </section>
 
 <section class="sec voice" id="voice">
   <div class="wrap voice-grid">
@@ -773,26 +838,53 @@ ul{margin:0;padding:0;list-style:none}
     });
   });
 
-  /* hall camera */
+  /* hall: corridor camera */
   var hall = document.getElementById('hall');
   if(hall && !reduce){
     var world = hall.querySelector('.hall-world');
-    var panels = Array.prototype.slice.call(hall.querySelectorAll('.hw'));
-    var travel = 3570, hallTop = 0, hallSpan = 1;
+    var works = Array.prototype.slice.call(hall.querySelectorAll('.work'));
+    var hallTop = 0, hallSpan = 1;
+    function hallGeom(){
+      var mob = window.innerWidth <= 899;
+      var lat = mob ? 270 : 452, stop = mob ? 540 : 620;
+      for(var k = 0; k < works.length; k++){
+        var w = works[k];
+        var z = parseFloat(w.getAttribute('data-z'));
+        var sign = w.getAttribute('data-side') === 'l' ? -1 : 1;
+        w._z = z;
+        w._cam = z - stop;
+        w._yaw = Math.atan2(sign * lat, stop) * 180 / Math.PI;
+      }
+    }
     function hallMeasure(){
       var r = hall.getBoundingClientRect();
       hallTop = r.top + (window.scrollY || window.pageYOffset);
       hallSpan = Math.max(1, hall.offsetHeight - window.innerHeight);
+      hallGeom();
     }
+    function ease(t){ return t * t * (3 - 2 * t); }
     function hallUpdate(){
       var y = window.scrollY || window.pageYOffset;
       var p = (y - hallTop) / hallSpan;
       p = p < 0 ? 0 : (p > 1 ? 1 : p);
-      var cam = p * travel;
+      var n = works.length, cyc = 2.4;
+      var u = p * n * cyc;
+      var i = Math.floor(u / cyc); if(i > n - 1){ i = n - 1; }
+      var ph = u - i * cyc;
+      var prevCam = i === 0 ? 0 : works[i - 1]._cam;
+      var cam, yaw = 0;
+      if(ph < 1){
+        cam = prevCam + (works[i]._cam - prevCam) * ease(ph);
+      } else {
+        cam = works[i]._cam;
+        var h = (ph - 1) / (cyc - 1);
+        var kk = h < .3 ? ease(h / .3) : (h > .7 ? ease((1 - h) / .3) : 1);
+        yaw = works[i]._yaw * kk;
+      }
       world.style.setProperty('--cam', cam.toFixed(1) + 'px');
-      for(var i = 0; i < panels.length; i++){
-        var z = parseFloat(panels[i].getAttribute('data-z')) + cam;
-        panels[i].style.opacity = z > -70 ? '0' : '1';
+      world.style.setProperty('--yaw', yaw.toFixed(2) + 'deg');
+      for(var j = 0; j < n; j++){
+        works[j].style.visibility = (works[j]._z - cam) < 40 ? 'hidden' : 'visible';
       }
     }
     hallMeasure();
