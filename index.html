@@ -948,7 +948,7 @@ ul{margin:0;padding:0;list-style:none}
         var sign = w.getAttribute('data-side') === 'l' ? -1 : 1;
         w._z = z;
         w._cam = z - stop;
-        w._yaw = sign * (mob ? 22 : 26);
+        w._yaw = (k === works.length - 1) ? sign * (mob ? 11 : 13) : sign * (mob ? 22 : 26);
         w.style.setProperty('--wz', z + 'px');
       }
     }
