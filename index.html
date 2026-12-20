@@ -497,6 +497,61 @@ footer{border-top:1px solid var(--line);padding-block:26px;background:#060409}
 @media (max-width:860px){.hero-rail{display:none}}
 .hero-rail{display:none}
 
+/* ================= motion + clean-crop layer ================= */
+:root{--ease:cubic-bezier(.22,.72,.2,1)}
+
+/* scroll progress */
+.scrollbar-top{position:fixed;inset-block-start:0;inset-inline-start:0;height:2px;width:0;z-index:9999;pointer-events:none;
+  background:linear-gradient(90deg,var(--accent),#FFC07A);box-shadow:0 0 14px rgba(255,138,30,.6)}
+
+/* hero portrait: whole figure, nothing sliced */
+.hero-fig{inset-block:0;inset-inline-end:0;width:min(58vw,880px);height:100%;overflow:visible}
+.hero-fig img{width:100%;height:100%;object-fit:contain;object-position:100% 100%}
+.hero-bg .glow{width:56vw;inset-inline-end:-10%;inset-block-start:-10%}
+.hero-bg .halo{width:32vw;inset-inline-end:1%;inset-block-start:9%}
+.hero-light{width:40vw;inset-inline-end:7%;inset-block-start:11%}
+
+/* hero entrance */
+@media (prefers-reduced-motion:no-preference){
+  .hero-type .t{opacity:0;animation:heroRise .95s var(--ease) forwards}
+  .hero-type .t1{animation-delay:.05s}
+  .hero-type .t2{animation-delay:.18s}
+  .hero-fig img{opacity:0;animation:heroFade 1.15s .3s var(--ease) forwards}
+  .hero-eyebrow,.hero-roles,.hero-lede,.hero-cta{opacity:0;animation:heroRise .85s var(--ease) forwards}
+  .hero-eyebrow{animation-delay:.4s}
+  .hero-roles{animation-delay:.5s}
+  .hero-lede{animation-delay:.6s}
+  .hero-cta{animation-delay:.7s}
+  .hero-bg .glow{animation:breathe 12s ease-in-out infinite}
+  .hero-bg .floor{animation:floorScroll 7s linear infinite}
+}
+@keyframes heroRise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes heroFade{from{opacity:0;transform:translateY(14px) scale(1.012)}to{opacity:1;transform:none}}
+@keyframes breathe{0%,100%{opacity:.8;transform:scale(1)}50%{opacity:1;transform:scale(1.05)}}
+@keyframes floorScroll{from{background-position:0 0,0 0}to{background-position:0 44px,0 44px}}
+
+/* interactive polish */
+.btn::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(115deg,transparent 34%,rgba(255,255,255,.30) 50%,transparent 66%);
+  transform:translateX(-140%);transition:transform .8s var(--ease)}
+.btn:hover::after{transform:translateX(140%)}
+.skill-card,.award-item,.cred-col,.video-card,.edu-item{transition:transform .5s var(--ease),border-color .5s var(--ease),background-color .5s var(--ease)}
+.skill-card:hover,.award-item:hover,.cred-col:hover,.video-card:hover{transform:translateY(-3px)}
+.award-photo img{transition:transform 1s var(--ease)}
+.award-photo:hover img{transform:scale(1.035)}
+
+@media (max-width:860px){
+  .hero{display:flex;flex-direction:column;min-height:0;padding-block-start:0;align-items:stretch}
+  .hero-type{position:relative;inset:auto;padding-block-start:112px;padding-inline:20px}
+  .hero-type .t{font-size:clamp(46px,19vw,92px);line-height:.9}
+  .hero-fig{position:relative;inset:auto;width:100%;height:auto;margin-block-start:-92px;overflow:visible}
+  .hero-fig img{width:100%;height:auto;object-fit:contain;object-position:50% 100%;display:block}
+  .hero-light{width:70vw;inset-inline-end:4%;inset-block-start:30%;filter:blur(26px)}
+  .hero-bg .glow{width:110vw;inset-inline-end:-30%;inset-block-start:24%}
+  .hero-bg .halo{width:56vw;inset-inline-end:8%;inset-block-start:34%}
+  .hero-copy{margin-block-start:-26px;padding-block-start:34px}
+}
+
 </style>
 </head>
 <body data-lang="en">
@@ -888,8 +943,14 @@ footer{border-top:1px solid var(--line);padding-block:26px;background:#060409}
   var io = new IntersectionObserver(function(entries){
     entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
   }, {threshold:.12, rootMargin:'0px 0px -8% 0px'});
-  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
-  }
+  var reveals = document.querySelectorAll('.reveal');
+  reveals.forEach(function(el){ io.observe(el); });
+  requestAnimationFrame(function(){
+    reveals.forEach(function(el){
+      if (el.getBoundingClientRect().top < window.innerHeight * 0.95) el.classList.add('in');
+    });
+  });
+
   document.querySelectorAll('a[href^="#"]').forEach(function(a){
     a.addEventListener('click', function(ev){
       var t = document.querySelector(a.getAttribute('href'));
@@ -918,6 +979,62 @@ footer{border-top:1px solid var(--line);padding-block:26px;background:#060409}
       if (el.getBoundingClientRect().top < window.innerHeight - 8) el.classList.add('in');
     });
   });
+})();
+</script>
+<script>
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var bar = document.createElement('div');
+  bar.className = 'scrollbar-top';
+  document.body.appendChild(bar);
+  var nav = document.getElementById('nav');
+  var heroFig = document.querySelector('.hero-fig');
+  var ticking = false;
+  function frame(){
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + '%';
+    if (nav) nav.classList.toggle('is-scrolled', window.scrollY > 40);
+    if (!reduce && heroFig && window.innerWidth > 860 && window.scrollY < window.innerHeight){
+      heroFig.style.transform = 'translate3d(0,' + (window.scrollY * 0.07).toFixed(1) + 'px,0)';
+    }
+    ticking = false;
+  }
+  function onScroll(){ if(!ticking){ ticking = true; requestAnimationFrame(frame); } }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll, {passive:true});
+  frame();
+
+  var byParent = new Map();
+  document.querySelectorAll('.reveal').forEach(function(el){
+    var p = el.parentElement; if (!p) return;
+    if (!byParent.has(p)) byParent.set(p, []);
+    byParent.get(p).push(el);
+  });
+  byParent.forEach(function(list){
+    if (list.length < 2) return;
+    list.forEach(function(el, i){ el.style.transitionDelay = Math.min(i * 70, 420) + 'ms'; });
+  });
+
+  var cnts = document.querySelectorAll('.cnt');
+  if (cnts.length && 'IntersectionObserver' in window && !reduce){
+    var io2 = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if (!e.isIntersecting) return;
+        var el = e.target; io2.unobserve(el);
+        var target = parseInt((el.textContent || '').replace(/[^0-9]/g, ''), 10);
+        if (isNaN(target)) return;
+        var t0 = performance.now(), dur = 1200;
+        function step(t){
+          var p = Math.min(1, (t - t0) / dur), ease = 1 - Math.pow(1 - p, 3);
+          el.textContent = String(Math.round(target * ease));
+          if (p < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
+    }, {threshold:.6});
+    cnts.forEach(function(el){ io2.observe(el); });
+  }
 })();
 </script>
 </body>
