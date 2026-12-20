@@ -201,7 +201,7 @@ ul{margin:0;padding:0;list-style:none}
 .hall{position:relative;background:var(--ink);height:1300vh}
 .hall-stage{position:sticky;inset-block-start:0;height:100svh;overflow:hidden;perspective:900px;perspective-origin:50% 50%;
   background:radial-gradient(70% 55% at 50% 50%,#0C2225 0%,#08191C 62%,#050F11 100%)}
-.hall-world{position:absolute;inset:0;transform-style:preserve-3d;transform:translate3d(0,0,var(--cam,0px)) rotateY(var(--yaw,0deg));will-change:transform}
+.hall-world{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(var(--yaw,0deg)) translate3d(0,0,var(--cam,0px));will-change:transform}
 .wall{position:absolute;inset-block-start:50%;inset-inline-start:50%;width:11000px;height:1200px;margin-block-start:-600px;margin-inline-start:-5500px;
   background:repeating-linear-gradient(90deg,rgba(243,235,221,.055) 0 1px,transparent 1px 320px),linear-gradient(180deg,#0E282B,#091B1D 55%,#061214)}
 .wall-l{transform:translate3d(-460px,0,-5500px) rotateY(90deg)}
