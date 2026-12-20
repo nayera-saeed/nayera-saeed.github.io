@@ -1226,8 +1226,7 @@ ul{margin:0;padding:0;list-style:none}
       }
     }
     function hallMeasure(){
-      var r = hall.getBoundingClientRect();
-      hallTop = r.top + (window.scrollY || window.pageYOffset);
+      hallTop = hall.offsetTop;
       hallSpan = Math.max(1, hall.offsetHeight - window.innerHeight);
       hallGeom();
     }
