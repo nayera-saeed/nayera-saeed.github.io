@@ -210,7 +210,7 @@ ul{margin:0;padding:0;list-style:none}
 .floor{transform:translate3d(0,480px,-5500px) rotateX(90deg);background:linear-gradient(180deg,#0A1E20,#061416 60%,#041012)}
 .ceil{transform:translate3d(0,-480px,-5500px) rotateX(-90deg);
   background:repeating-linear-gradient(0deg,rgba(240,212,155,.15) 0 3px,transparent 3px 460px),linear-gradient(180deg,#0A1E20,#051113)}
-.work{position:absolute;inset-block-start:50%;inset-inline-start:50%;width:860px;height:600px;margin:-300px 0 0 -430px;
+.work{position:absolute;inset-block-start:50%;inset-inline-start:50%;width:1500px;height:900px;margin:-450px 0 0 -750px;
   transform:translate3d(var(--wx),0,calc(-1 * var(--wz))) rotateY(var(--wr));
   background:#0B1917;border:1px solid rgba(243,235,221,.2);padding:14px;
   display:flex;flex-direction:column;backface-visibility:hidden;
@@ -221,11 +221,15 @@ ul{margin:0;padding:0;list-style:none}
 .work-cap{margin-block-start:12px;padding:12px 16px 4px;border-block-start:1px solid rgba(243,235,221,.16)}
 .work.bare{justify-content:center;align-items:flex-start;padding:clamp(28px,4vw,56px)}
 .work.bare .work-cap{margin:0;padding:0;border:0}
-.work-k{display:block;font-size:10px;letter-spacing:.24em;color:var(--accent);margin-block-end:8px}
-.work-t{display:block;font-family:var(--ff-display);font-size:clamp(22px,2.6vw,38px);line-height:1.02;letter-spacing:-.01em}
+.work-k{display:block;font-size:13px;letter-spacing:.24em;color:var(--accent);margin-block-end:8px}
+.work-t{display:block;font-family:var(--ff-display);font-size:clamp(26px,3.4vw,52px);line-height:1.02;letter-spacing:-.01em}
 .work.bare .work-t{font-size:clamp(40px,5.4vw,84px);line-height:.94}
-.work-p{display:block;margin-block-start:10px;font-size:14px;line-height:1.5;color:var(--paper-dim);max-width:46ch}
+.work-p{display:block;margin-block-start:12px;font-size:clamp(15px,1.15vw,19px);line-height:1.5;color:var(--paper-dim);max-width:46ch}
 .work-num{display:block;font-family:var(--ff-display);font-size:clamp(64px,7vw,120px);line-height:.86;color:var(--paper);margin-block-end:6px}
+@media (max-width:899px){
+  .work{width:620px;height:420px;margin:-210px 0 0 -310px;padding:10px}
+  .work.bare{padding:24px}
+}
 .hall-fade{position:absolute;inset:0;pointer-events:none;background:radial-gradient(115% 85% at 50% 50%,transparent 52%,rgba(5,15,17,.86) 100%)}
 /* ---------- generic section ---------- */
 .sec{padding:clamp(56px,9vh,120px) 0;position:relative}
@@ -846,7 +850,7 @@ ul{margin:0;padding:0;list-style:none}
     var hallTop = 0, hallSpan = 1;
     function hallGeom(){
       var mob = window.innerWidth <= 899;
-      var lat = mob ? 270 : 452, stop = mob ? 540 : 620;
+      var lat = mob ? 300 : 452, stop = mob ? 240 : 300;
       for(var k = 0; k < works.length; k++){
         var w = works[k];
         var z = parseFloat(w.getAttribute('data-z'));
