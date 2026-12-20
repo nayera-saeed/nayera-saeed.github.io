@@ -202,21 +202,21 @@ ul{margin:0;padding:0;list-style:none}
 .hall-stage{position:sticky;inset-block-start:0;height:100svh;overflow:hidden;perspective:1000px;perspective-origin:50% 42%;
   background:radial-gradient(80% 60% at 50% 46%,#0C1524 0%,#070C16 55%,#03060B 100%)}
 .hall-world{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(var(--yaw,0deg)) translate3d(0,0,var(--cam,0px));will-change:transform}
-.wall{position:absolute;inset-block-start:50%;inset-inline-start:50%;width:9000px;height:1500px;margin-block-start:-750px;margin-inline-start:-4500px;
+.wall{position:absolute;inset-block-start:50%;inset-inline-start:50%;width:44000px;height:1500px;margin-block-start:-750px;margin-inline-start:-22000px;
   background:repeating-linear-gradient(90deg,rgba(150,175,215,.045) 0 1px,transparent 1px 460px),
              linear-gradient(180deg,#0D1526 0%,#0A1220 55%,#060B14 100%)}
-.wall-l{transform:translate3d(-560px,0,-4500px) rotateY(90deg)}
-.wall-r{transform:translate3d(560px,0,-4500px) rotateY(-90deg)}
-.floor,.ceil{position:absolute;inset-block-start:50%;inset-inline-start:50%;width:1120px;height:9000px;margin-inline-start:-560px;margin-block-start:-4500px}
-.floor{transform:translate3d(0,520px,-4500px) rotateX(90deg);
+.wall-l{transform:translate3d(-560px,0,-22000px) rotateY(90deg)}
+.wall-r{transform:translate3d(560px,0,-22000px) rotateY(-90deg)}
+.floor,.ceil{position:absolute;inset-block-start:50%;inset-inline-start:50%;width:1120px;height:44000px;margin-inline-start:-560px;margin-block-start:-22000px}
+.floor{transform:translate3d(0,520px,-22000px) rotateX(90deg);
   background:
     radial-gradient(45% 30% at 50% 62%,rgba(150,210,225,.16),transparent 70%),
     repeating-linear-gradient(0deg,rgba(190,225,235,.045) 0 2px,transparent 2px 44px),
     linear-gradient(180deg,#0A141F 0%,#06101A 55%,#03080E 100%)}
-.ceil{transform:translate3d(0,-520px,-4500px) rotateX(-90deg);
+.ceil{transform:translate3d(0,-520px,-22000px) rotateX(-90deg);
   background:linear-gradient(180deg,#070C15,#04070D)}
-.rail{position:absolute;inset-block-start:50%;inset-inline-start:50%;width:150px;height:16000px;margin-block-start:-8000px;margin-inline-start:-75px;
-  transform:translate3d(var(--rx),330px,-8000px) rotateX(90deg);
+.rail{position:absolute;inset-block-start:50%;inset-inline-start:50%;width:150px;height:44000px;margin-block-start:-22000px;margin-inline-start:-75px;
+  transform:translate3d(var(--rx),330px,-22000px) rotateX(90deg);
   background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 2px,transparent 2px 90px),
              linear-gradient(90deg,#3A2415,#7A4E2C 45%,#2C1A0F)}
 .rail-l{--rx:-485px}
