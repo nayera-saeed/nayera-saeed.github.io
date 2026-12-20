@@ -214,10 +214,9 @@ ul{margin:0;padding:0;list-style:none}
 .ceil{transform:translate3d(0,-520px,-10000px) rotateX(-90deg);
   background:repeating-linear-gradient(0deg,rgba(255,214,158,.30) 0 10px,transparent 10px 620px),
              linear-gradient(180deg,#0A1120,#060A12)}
-.arch{position:absolute;inset-block-start:50%;inset-inline-start:50%;width:760px;height:1120px;margin:-560px 0 0 -380px;
-  transform:translate3d(0,0,-16600px);border-radius:380px 380px 0 0;
-  background:radial-gradient(70% 60% at 50% 55%,rgba(255,226,178,.55),rgba(255,200,130,.18) 45%,transparent 72%);
-  filter:blur(2px)}
+.arch{position:absolute;inset-block-start:50%;inset-inline-start:50%;width:1120px;height:1040px;margin:-520px 0 0 -560px;
+  transform:translate3d(0,0,-19900px);
+  background:radial-gradient(34% 38% at 50% 56%,rgba(255,228,182,.62),rgba(255,198,128,.20) 46%,rgba(10,15,26,0) 72%),#0A1120}
 .work{position:absolute;inset-block-start:50%;inset-inline-start:50%;width:720px;height:560px;margin:-280px 0 0 -360px;
   transform:translate3d(var(--wx),0,calc(-1 * var(--wz))) rotateY(var(--wr));
   background:#F2EAD9;border:14px solid #8C6B39;padding:26px;
@@ -902,7 +901,7 @@ ul{margin:0;padding:0;list-style:none}
       world.style.setProperty('--cam', cam.toFixed(1) + 'px');
       world.style.setProperty('--yaw', yaw.toFixed(2) + 'deg');
       for(var j = 0; j < n; j++){
-        works[j].style.visibility = (works[j]._z - cam) < 40 ? 'hidden' : 'visible';
+        works[j].style.visibility = (works[j]._z - cam) < 150 ? 'hidden' : 'visible';
       }
     }
     hallMeasure();
