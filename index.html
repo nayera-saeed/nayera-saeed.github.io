@@ -210,7 +210,7 @@ ul{margin:0;padding:0;list-style:none}
 .floor{transform:translate3d(0,480px,-5500px) rotateX(90deg);background:linear-gradient(180deg,#0A1E20,#061416 60%,#041012)}
 .ceil{transform:translate3d(0,-480px,-5500px) rotateX(-90deg);
   background:repeating-linear-gradient(0deg,rgba(240,212,155,.15) 0 3px,transparent 3px 460px),linear-gradient(180deg,#0A1E20,#051113)}
-.work{position:absolute;inset-block-start:50%;inset-inline-start:50%;width:1500px;height:900px;margin:-450px 0 0 -750px;z-index:2;
+.work{position:absolute;inset-block-start:50%;inset-inline-start:50%;width:860px;height:600px;margin:-300px 0 0 -430px;z-index:2;
   transform:translate3d(var(--wx),0,calc(-1 * var(--wz))) rotateY(var(--wr));
   background:#0B1917;border:1px solid rgba(243,235,221,.2);padding:14px;
   display:flex;flex-direction:column;backface-visibility:hidden;
@@ -850,7 +850,7 @@ ul{margin:0;padding:0;list-style:none}
     var hallTop = 0, hallSpan = 1;
     function hallGeom(){
       var mob = window.innerWidth <= 899;
-      var lat = mob ? 262 : 392, stop = mob ? 240 : 300;
+      var lat = mob ? 262 : 392, stop = mob ? 470 : 620;
       for(var k = 0; k < works.length; k++){
         var w = works[k];
         var z = parseFloat(w.getAttribute('data-z'));
